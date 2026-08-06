@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <title th:text="${doc.name()} + ' - Resume'">Resume</title>
+    <style>
+        @page { size: A4; margin: 16mm 20mm 18mm 20mm; }
+
+        body {
+            font-family: "Times New Roman", Times, serif;
+            font-size: 10.5pt;
+            line-height: 1.28;
+            color: #000000;
+        }
+
+        h1 {
+            font-size: 20pt;
+            font-weight: bold;
+            text-align: center;
+            margin: 0 0 10pt 0;
+        }
+
+        h2 {
+            font-size: 10.5pt;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-bottom: 0.6pt solid #000000;
+            margin: 13pt 0 0 0;
+            padding-bottom: 3pt;
+            page-break-after: avoid;
+        }
+
+        p { margin: 0; }
+
+        ul {
+            margin: 4pt 0 0 0;
+            padding-left: 18pt;
+        }
+
+        li { margin: 0 0 4pt 0; }
+
+        .header-line {
+            text-align: center;
+            margin: 0 0 4pt 0;
+        }
+
+        .section-body { margin-top: 8pt; }
+
+        .entry {
+            margin-top: 9pt;
+            page-break-inside: avoid;
+        }
+
+        .entry-title { font-weight: bold; }
+
+        .skill-line { margin-bottom: 4pt; }
+
+        .skill-category { font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<h1 th:text="${doc.name()}">Name</h1>
+<p class="header-line" th:text="${doc.title()}">Title</p>
+<p class="header-line" th:text="${doc.contactLine()}">Location | Phone | Email</p>
+<p class="header-line" th:text="${doc.linksLine()}">GitHub | LinkedIn</p>
+
+<h2>Summary</h2>
+<p class="section-body" th:text="${doc.summary()}">Summary</p>
+
+<h2>Projects</h2>
+<div class="section-body">
+    <div class="entry" th:each="work : ${doc.projects()}">
+        <p>
+            <span class="entry-title" th:text="${work.name()}">Project</span>
+            <span th:if="${work.status()}" th:text="' (' + ${work.status()} + ')'"> (Status)</span>
+        </p>
+        <p th:if="${work.technologies()}" th:text="'Technologies: ' + ${work.technologies()}">Technologies</p>
+        <ul>
+            <li th:text="${work.description()}">Description</li>
+            <li th:if="${work.githubUrl()}" th:text="'GitHub: ' + ${work.githubUrl()}">GitHub</li>
+            <li th:if="${work.demoUrl()}" th:text="'Live demo: ' + ${work.demoUrl()}">Live demo</li>
+        </ul>
+    </div>
+</div>
+
+<h2>Experience</h2>
+<div class="section-body">
+    <div class="entry" th:each="job : ${doc.experience()}">
+        <p class="entry-title" th:text="${job.role()}">Role</p>
+        <p th:text="${job.companyLine()}">Company, Location</p>
+        <p th:text="${job.dateLine()}">Dates</p>
+        <ul>
+            <li th:each="bullet : ${job.bullets()}" th:text="${bullet}">Bullet</li>
+        </ul>
+    </div>
+</div>
+
+<h2>Education</h2>
+<div class="section-body">
+    <div class="entry" th:each="study : ${doc.education()}">
+        <p class="entry-title" th:text="${study.institution()}">Institution</p>
+        <p th:text="${study.degreeLine()}">Degree, Location, CGPA</p>
+        <p th:text="${study.dateLine()}">Dates</p>
+        <ul>
+            <li th:each="achievement : ${study.achievements()}" th:text="${achievement}">Achievement</li>
+        </ul>
+    </div>
+</div>
+
+<h2>Skills</h2>
+<div class="section-body">
+    <p class="skill-line" th:each="group : ${doc.skillGroups()}">
+        <span class="skill-category" th:text="${group.category()} + ':'">Category:</span>
+        <span th:text="${group.names()}">items</span>
+    </p>
+</div>
+
+<div th:if="${not #lists.isEmpty(doc.awards())}">
+    <h2>Awards</h2>
+    <div class="section-body">
+        <div class="entry" th:each="honor : ${doc.awards()}">
+            <p class="entry-title" th:text="${honor.title()}">Award</p>
+            <p th:if="${honor.description()}" th:text="${honor.description()}">Description</p>
+        </div>
+    </div>
+</div>
+
+<h2>Languages</h2>
+<div class="section-body">
+    <ul>
+        <li th:each="language : ${doc.languages()}" th:text="${language}">Language</li>
+    </ul>
+</div>
+
+</body>
+</html>
