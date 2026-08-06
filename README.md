@@ -22,9 +22,15 @@ Run the app:
 No JDK is installed on this machine yet, so builds can also run in a container:
 
 ```bash
-docker run --rm -v "$PWD":/app -v cv_spring_m2:/root/.m2 -w /app \
+docker run --rm --network host \
+  -v /var/run/docker.sock:/var/run/docker.sock \
+  -v "$PWD":/app -v cv_spring_m2:/root/.m2 -w /app \
+  -e TESTCONTAINERS_RYUK_DISABLED=true \
   maven:3.9-eclipse-temurin-21 mvn verify
 ```
+
+The socket mount and host network are what let Testcontainers start its own
+Postgres from inside the build container.
 
 ## Health
 
