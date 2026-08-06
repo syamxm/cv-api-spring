@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: cv-api
+
+server:
+  port: ${SERVER_PORT:2125}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
