@@ -8,16 +8,23 @@
   <script th:if="${umamiWebsiteId}" defer
           th:src="${umamiScriptUrl}"
           th:attr="data-website-id=${umamiWebsiteId}"></script>
+  <link rel="stylesheet" href="/live-counter.css?v=1" />
 </head>
 <body>
   <div class="toolbar no-print">
-    <a class="forward-link" href="/">Full Resume</a>
-    <a class="forward-link" href="/?view=ats">ATS view</a>
-    <button id="export-btn">Download PDF</button>
+    <span class="toolbar-group">
+      <a class="forward-link" href="/">Full Resume</a>
+      <a class="forward-link" href="/?view=ats">ATS view</a>
+    </span>
+    <span class="toolbar-group">
+      <span class="live-counter" data-live-counter hidden></span>
+      <button id="export-btn">Download PDF</button>
+    </span>
   </div>
   <div id="loading" class="loading">Loading CV…</div>
   <div id="cv" class="cv hidden"></div>
   <script src="/shared.js?v=3"></script>
   <script src="/cv.js?v=4"></script>
+  <script defer src="/live-counter.js?v=1"></script>
 </body>
 </html>
