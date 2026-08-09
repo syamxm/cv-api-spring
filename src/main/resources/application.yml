@@ -14,6 +14,17 @@ spring:
     locations: classpath:db/migration
   jackson:
     property-naming-strategy: SNAKE_CASE
+  cache:
+    cache-names: liveVisitors
+    caffeine:
+      spec: maximumSize=1,expireAfterWrite=15s
+
+umami:
+  base-url: ${UMAMI_BASE_URL:}
+  username: ${UMAMI_USERNAME:}
+  password: ${UMAMI_PASSWORD:}
+  website-id: ${UMAMI_WEBSITE_ID:}
+  timeout: ${UMAMI_TIMEOUT:2s}
 
 server:
   port: ${SERVER_PORT:2125}
