@@ -6,6 +6,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import com.syamxm.cvapi.ats.AtsPageImageService;
 import com.syamxm.cvapi.config.SecurityConfig;
 import com.syamxm.cvapi.stats.UmamiProperties;
 import java.time.Duration;
@@ -15,6 +16,7 @@ import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Import;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
 @WebMvcTest(PageController.class)
@@ -23,6 +25,9 @@ class PageControllerNoTrackingTest {
 
     @Autowired
     private MockMvc mockMvc;
+
+    @MockitoBean
+    private AtsPageImageService pageImages;
 
     @TestConfiguration
     static class TrackingDisabled {

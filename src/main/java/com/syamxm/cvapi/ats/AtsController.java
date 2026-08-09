@@ -3,12 +3,15 @@ package com.syamxm.cvapi.ats;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import java.nio.charset.StandardCharsets;
+import java.time.Duration;
 import java.util.Locale;
+import org.springframework.http.CacheControl;
 import org.springframework.http.ContentDisposition;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -19,10 +22,22 @@ public class AtsController {
 
     private final AtsService atsService;
     private final PdfRenderer pdfRenderer;
+    private final AtsPageImageService pageImages;
 
-    public AtsController(AtsService atsService, PdfRenderer pdfRenderer) {
+    public AtsController(
+            AtsService atsService, PdfRenderer pdfRenderer, AtsPageImageService pageImages) {
         this.atsService = atsService;
         this.pdfRenderer = pdfRenderer;
+        this.pageImages = pageImages;
+    }
+
+    @GetMapping(path = "/pages/{page}", produces = MediaType.IMAGE_PNG_VALUE)
+    @Operation(summary = "One rendered A4 page of the ATS resume, as it appears in the PDF")
+    public ResponseEntity<byte[]> getPageImage(@PathVariable int page) {
+        return ResponseEntity.ok()
+                .contentType(MediaType.IMAGE_PNG)
+                .cacheControl(CacheControl.maxAge(Duration.ofMinutes(5)).cachePublic())
+                .body(pageImages.page(page));
     }
 
     @GetMapping(produces = MediaType.TEXT_HTML_VALUE)

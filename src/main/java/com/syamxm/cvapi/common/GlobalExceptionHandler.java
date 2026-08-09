@@ -1,5 +1,6 @@
 package com.syamxm.cvapi.common;
 
+import com.syamxm.cvapi.ats.AtsPageNotFoundException;
 import jakarta.servlet.http.HttpServletRequest;
 import java.time.Instant;
 import org.slf4j.Logger;
@@ -16,9 +17,9 @@ public class GlobalExceptionHandler {
 
     private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
-    @ExceptionHandler(NoResourceFoundException.class)
+    @ExceptionHandler({NoResourceFoundException.class, AtsPageNotFoundException.class})
     public ResponseEntity<ErrorResponse> handleNotFound(
-            NoResourceFoundException ex, HttpServletRequest request) {
+            Exception ex, HttpServletRequest request) {
         return build(HttpStatus.NOT_FOUND, "Resource not found", request);
     }
 

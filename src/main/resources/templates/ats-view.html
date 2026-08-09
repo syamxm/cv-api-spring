@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ahmad Syamim · ATS Resume</title>
+  <link rel="stylesheet" href="/ats-view.css?v=1" />
+  <script th:if="${umamiWebsiteId}" defer
+          th:src="${umamiScriptUrl}"
+          th:attr="data-website-id=${umamiWebsiteId}"></script>
+</head>
+<body th:class="'layout-' + ${layout}">
+
+<div class="toolbar">
+  <div class="toolbar-group">
+    <a class="back-link" href="/">Resume</a>
+    <a class="back-link" href="/cv">Full CV</a>
+  </div>
+  <div class="toolbar-group">
+    <a class="download" href="/api/cv/ats?format=pdf">Download PDF</a>
+    <a class="download" href="/api/cv/ats?format=txt">Plain text</a>
+  </div>
+</div>
+
+<div class="layout-switch" th:if="${pageCount > 1}">
+  <span class="layout-label">Layout</span>
+  <a class="layout-option" href="/?view=ats&amp;layout=stacked"
+     th:attr="aria-current=${layout == 'stacked'}">Top / bottom</a>
+  <a class="layout-option" href="/?view=ats&amp;layout=side"
+     th:attr="aria-current=${layout == 'side'}">Left / right</a>
+</div>
+
+<p class="notice">
+  This is the applicant-tracking version, rendered from the same document as the PDF download.
+  Use <a class="back-link" href="/api/cv/ats?format=txt">plain text</a> to copy into application forms.
+</p>
+
+<div class="sheets" th:classappend="${layout}">
+  <div class="sheet-wrap" th:each="page : ${pages}">
+    <div class="sheet">
+      <img th:src="@{'/api/cv/ats/pages/' + ${page}}"
+           th:alt="'ATS resume page ' + ${page}" />
+    </div>
+    <div class="page-number" th:text="'Page ' + ${page} + ' of ' + ${pageCount}">Page 1</div>
+  </div>
+</div>
+
+<script src="/shared.js?v=4"></script>
+</body>
+</html>

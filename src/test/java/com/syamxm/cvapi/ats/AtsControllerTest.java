@@ -6,17 +6,9 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import com.syamxm.cvapi.common.GlobalExceptionHandler;
 import com.syamxm.cvapi.config.SecurityConfig;
-import com.syamxm.cvapi.cv.dto.AwardDto;
-import com.syamxm.cvapi.cv.dto.EducationDto;
-import com.syamxm.cvapi.cv.dto.ExperienceDto;
-import com.syamxm.cvapi.cv.dto.LanguageDto;
-import com.syamxm.cvapi.cv.dto.ProfileDto;
-import com.syamxm.cvapi.cv.dto.ResumeProjectDto;
-import com.syamxm.cvapi.cv.dto.ResumeResponse;
-import com.syamxm.cvapi.cv.dto.SkillDto;
 import com.syamxm.cvapi.cv.service.CvService;
-import java.util.List;
 import org.apache.pdfbox.Loader;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.text.PDFTextStripper;
@@ -31,7 +23,8 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
 @WebMvcTest(AtsController.class)
-@Import({AtsService.class, PdfRenderer.class, SecurityConfig.class})
+@Import({AtsService.class, PdfRenderer.class, AtsPageImageService.class,
+        SecurityConfig.class, GlobalExceptionHandler.class})
 class AtsControllerTest {
 
     @Autowired
@@ -42,7 +35,44 @@ class AtsControllerTest {
 
     @BeforeEach
     void stubResume() {
-        given(cvService.getResume()).willReturn(sampleResume());
+        given(cvService.getResume()).willReturn(ResumeFixture.sampleResume());
+    }
+
+    @Test
+    void rendersEachPageAsAnImage() throws Exception {
+        byte[] png = mockMvc.perform(get("/api/cv/ats/pages/1"))
+                .andExpect(status().isOk())
+                .andExpect(header().string(HttpHeaders.CONTENT_TYPE, MediaType.IMAGE_PNG_VALUE))
+                .andReturn().getResponse().getContentAsByteArray();
+
+        assertThat(png).isNotEmpty();
+        assertThat(png[1]).isEqualTo((byte) 'P');
+        assertThat(png[2]).isEqualTo((byte) 'N');
+        assertThat(png[3]).isEqualTo((byte) 'G');
+    }
+
+    @Test
+    void outOfRangePageIsNotFound() throws Exception {
+        mockMvc.perform(get("/api/cv/ats/pages/99")).andExpect(status().isNotFound());
+    }
+
+    @Test
+    void formatParameterSelectsPdfForPlainLinks() throws Exception {
+        byte[] pdf = mockMvc.perform(get("/api/cv/ats").param("format", "pdf"))
+                .andExpect(status().isOk())
+                .andExpect(header().string(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_PDF_VALUE))
+                .andReturn()
+                .getResponse()
+                .getContentAsByteArray();
+
+        assertThat(new String(pdf, 0, 5)).isEqualTo("%PDF-");
+    }
+
+    @Test
+    void formatParameterSelectsPlainTextForPlainLinks() throws Exception {
+        mockMvc.perform(get("/api/cv/ats").param("format", "txt"))
+                .andExpect(status().isOk())
+                .andExpect(header().string(HttpHeaders.CONTENT_TYPE, "text/plain;charset=UTF-8"));
     }
 
     @Test
@@ -145,46 +175,5 @@ class AtsControllerTest {
                     .isGreaterThan(previous);
             previous = index;
         }
-    }
-
-    private static ResumeResponse sampleResume() {
-        ProfileDto profile = new ProfileDto(
-                1,
-                "Ahmad Syamim bin Mohd Nizam",
-                "Computer Science Student - DevOps and Infrastructure",
-                "Shah Alam, Selangor, Malaysia",
-                "No 28 Jalan Palma",
-                "ahmadsyamim200@gmail.com",
-                "+60177967290",
-                "https://github.com/syamxm",
-                "https://www.linkedin.com/in/syamxm",
-                "Final-year CS student specialising in DevOps.");
-
-        ExperienceDto experience = new ExperienceDto(
-                1, "Community Tuition Group", "Exam Invigilator", "Selangor",
-                "May 2025", "May 2025",
-                new String[] {"Supervised an exam hall of 20+ students independently"},
-                "Supervised an exam hall.", 1, true);
-
-        EducationDto education = new EducationDto(
-                1, "Universiti Teknologi MARA (UiTM)", "Bachelor of Computer Science (Honours)",
-                null, "Shah Alam, Selangor", "October 2023", "Expected March 2027", "3.66",
-                new String[] {"Dean's List every semester"}, 1);
-
-        ResumeProjectDto project = new ResumeProjectDto(
-                1, "TaskFlow", "MERN task manager with a security-gated CI/CD pipeline.",
-                new String[] {"Docker", "React"}, "Maintained",
-                "https://github.com/syamxm/taskflow", "https://taskflow.syamxm.com", false, 1);
-
-        return new ResumeResponse(
-                profile,
-                List.of(experience),
-                List.of(education),
-                List.of(new SkillDto(1, "Infrastructure and DevOps", 1, "Docker", 1),
-                        new SkillDto(2, "Infrastructure and DevOps", 1, "Linux", 2),
-                        new SkillDto(3, "Security", 2, "Trivy", 1)),
-                List.of(project),
-                List.<AwardDto>of(),
-                List.of(new LanguageDto(1, "English", "Fluent")));
     }
 }

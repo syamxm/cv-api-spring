@@ -14,16 +14,20 @@ spring:
     locations: classpath:db/migration
   jackson:
     property-naming-strategy: SNAKE_CASE
+  mvc:
+    contentnegotiation:
+      favor-parameter: true
+      parameter-name: format
+      media-types:
+        pdf: application/pdf
+        txt: text/plain
+        html: text/html
   web:
     resources:
       cache:
         cachecontrol:
           max-age: 30d
           cache-public: true
-  cache:
-    cache-names: liveVisitors
-    caffeine:
-      spec: maximumSize=1,expireAfterWrite=15s
 
 umami:
   base-url: ${UMAMI_BASE_URL:}
