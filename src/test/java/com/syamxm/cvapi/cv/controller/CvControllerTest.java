@@ -20,17 +20,20 @@ import com.syamxm.cvapi.cv.dto.ResumeProjectDto;
 import com.syamxm.cvapi.cv.dto.ResumeResponse;
 import com.syamxm.cvapi.cv.dto.SkillDto;
 import com.syamxm.cvapi.cv.dto.TraitDto;
+import com.syamxm.cvapi.config.SecurityConfig;
 import com.syamxm.cvapi.cv.service.CvService;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.context.annotation.Import;
 import org.springframework.dao.DataAccessResourceFailureException;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
 @WebMvcTest(CvController.class)
+@Import(SecurityConfig.class)
 class CvControllerTest {
 
     private static final ProfileDto PROFILE = new ProfileDto(

@@ -6,6 +6,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import com.syamxm.cvapi.config.SecurityConfig;
 import com.syamxm.cvapi.cv.dto.AwardDto;
 import com.syamxm.cvapi.cv.dto.EducationDto;
 import com.syamxm.cvapi.cv.dto.ExperienceDto;
@@ -30,7 +31,7 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
 @WebMvcTest(AtsController.class)
-@Import({AtsService.class, PdfRenderer.class})
+@Import({AtsService.class, PdfRenderer.class, SecurityConfig.class})
 class AtsControllerTest {
 
     @Autowired
