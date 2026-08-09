@@ -28,7 +28,8 @@ class UmamiClientTest {
 
     private static final UmamiProperties PROPERTIES = new UmamiProperties(
             BASE_URL, "admin", "s3cret",
-            "2c3f1b90-0000-4000-8000-000000000001", Duration.ofSeconds(2));
+            "2c3f1b90-0000-4000-8000-000000000001",
+            "https://analytics.test/script.js", Duration.ofSeconds(2));
 
     private MockRestServiceServer server;
     private UmamiClient client;

@@ -14,6 +14,12 @@ spring:
     locations: classpath:db/migration
   jackson:
     property-naming-strategy: SNAKE_CASE
+  web:
+    resources:
+      cache:
+        cachecontrol:
+          max-age: 30d
+          cache-public: true
   cache:
     cache-names: liveVisitors
     caffeine:
@@ -24,6 +30,7 @@ umami:
   username: ${UMAMI_USERNAME:}
   password: ${UMAMI_PASSWORD:}
   website-id: ${UMAMI_WEBSITE_ID:}
+  script-url: ${UMAMI_SCRIPT_URL:https://analytics.syamxm.com/script.js}
   timeout: ${UMAMI_TIMEOUT:2s}
 
 server:
