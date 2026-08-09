@@ -9,12 +9,18 @@ public record UmamiProperties(
         String username,
         String password,
         String websiteId,
+        String scriptUrl,
         Duration timeout) {
 
     public UmamiProperties {
         if (timeout == null) {
             timeout = Duration.ofSeconds(2);
         }
+    }
+
+    /** Browser-facing tracker URL; the browser cannot reach the internal {@link #baseUrl}. */
+    public boolean isTrackingEnabled() {
+        return hasText(scriptUrl) && hasText(websiteId);
     }
 
     public boolean isConfigured() {

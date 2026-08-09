@@ -11,10 +11,11 @@ import org.springframework.web.client.ResourceAccessException;
 class LiveStatsServiceTest {
 
     private static final UmamiProperties CONFIGURED = new UmamiProperties(
-            "http://umami.test:3000", "admin", "s3cret", "site-1", Duration.ofSeconds(2));
+            "http://umami.test:3000", "admin", "s3cret", "site-1",
+            "https://analytics.test/script.js", Duration.ofSeconds(2));
 
     private static final UmamiProperties BLANK =
-            new UmamiProperties("", "", "", "", Duration.ofSeconds(2));
+            new UmamiProperties("", "", "", "", "", Duration.ofSeconds(2));
 
     @Test
     void returnsVisitorCountWhenUmamiResponds() {
