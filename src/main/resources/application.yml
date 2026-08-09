@@ -30,6 +30,8 @@ server:
   port: ${SERVER_PORT:2125}
 
 management:
+  server:
+    port: ${MANAGEMENT_PORT:9125}
   endpoints:
     web:
       exposure:
