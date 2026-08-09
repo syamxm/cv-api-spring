@@ -80,4 +80,11 @@ class PageControllerTest {
     void unknownPathsAreNotFound() throws Exception {
         mockMvc.perform(get("/does-not-exist")).andExpect(status().isNotFound());
     }
+
+    @Test
+    void carriesTheLiveCounterPlaceholder() throws Exception {
+        mockMvc.perform(get("/"))
+                .andExpect(content().string(containsString("data-live-counter")))
+                .andExpect(content().string(containsString("/live-counter.js")));
+    }
 }

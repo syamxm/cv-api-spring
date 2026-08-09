@@ -102,4 +102,13 @@ class AtsViewPageTest {
                 .andExpect(content().string(containsString("id=\"resume\"")))
                 .andExpect(content().string(containsString("href=\"/?view=ats\"")));
     }
+
+    @Test
+    void carriesTheLiveCounterPlaceholder() throws Exception {
+        given(pageImages.pageCount()).willReturn(1);
+
+        mockMvc.perform(get("/").param("view", "ats"))
+                .andExpect(content().string(containsString("data-live-counter")))
+                .andExpect(content().string(containsString("/live-counter.js")));
+    }
 }
