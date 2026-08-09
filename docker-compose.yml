@@ -1,0 +1,62 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: cv-spring-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - cv_spring_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - cv_spring_internal
+
+  api:
+    build: .
+    # Hyphens, not underscores: Tomcat rejects a Host header containing "_"
+    # with 400 before routing, so nginx proxy_pass to an underscored name
+    # would fail every request.
+    container_name: cv-spring-api
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      SERVER_PORT: 2125
+      MANAGEMENT_PORT: 9125
+      UMAMI_BASE_URL: ${UMAMI_BASE_URL}
+      UMAMI_USERNAME: ${UMAMI_USERNAME}
+      UMAMI_PASSWORD: ${UMAMI_PASSWORD}
+      UMAMI_WEBSITE_ID: ${UMAMI_WEBSITE_ID}
+      UMAMI_SCRIPT_URL: ${UMAMI_SCRIPT_URL}
+      UMAMI_TIMEOUT: ${UMAMI_TIMEOUT:-2s}
+    networks:
+      # cv_spring_internal -> database
+      # proxy-net          -> nginx reaches the app, app reaches umami
+      # monitoring         -> prometheus scrapes the management port
+      - cv_spring_internal
+      - proxy-net
+      - monitoring
+
+volumes:
+  cv_spring_db_data:
+
+networks:
+  cv_spring_internal:
+    driver: bridge
+  proxy-net:
+    external: true
+  monitoring:
+    external: true
+    name: homeserver-dashboard_monitoring

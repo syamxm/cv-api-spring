@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+.git
+.github
+.gitignore
+.idea
+.vscode
+target
+docs
+README.md
+docker-compose*.yml
+Dockerfile
+deploy
+*.log
