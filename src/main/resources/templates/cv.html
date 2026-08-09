@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ahmad Syamim · CV</title>
+  <link rel="stylesheet" href="/cv.css?v=8" />
+  <script th:if="${umamiWebsiteId}" defer
+          th:src="${umamiScriptUrl}"
+          th:attr="data-website-id=${umamiWebsiteId}"></script>
+</head>
+<body>
+  <div class="toolbar no-print">
+    <a class="forward-link" href="/">Full Resume</a>
+    <button id="export-btn">Download PDF</button>
+  </div>
+  <div id="loading" class="loading">Loading CV…</div>
+  <div id="cv" class="cv hidden"></div>
+  <script src="/shared.js?v=3"></script>
+  <script src="/cv.js?v=4"></script>
+</body>
+</html>

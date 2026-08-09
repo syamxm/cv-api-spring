@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ahmad Syamim · Resume</title>
+  <link rel="stylesheet" href="/resume.css?v=5" />
+  <script th:if="${umamiWebsiteId}" defer
+          th:src="${umamiScriptUrl}"
+          th:attr="data-website-id=${umamiWebsiteId}"></script>
+</head>
+<body>
+  <div class="toolbar no-print">
+    <a class="back-link" href="/cv">Full CV</a>
+    <button id="export-btn">Download PDF</button>
+  </div>
+  <div id="loading" class="loading">Loading résumé…</div>
+  <div class="page hidden" id="resume"></div>
+  <script src="/shared.js?v=4"></script>
+  <script src="/resume.js?v=12"></script>
+</body>
+</html>
