@@ -1,0 +1,15 @@
+# Append this job to ~/homeserver-dashboard/prometheus/prometheus.yml under
+# scrape_configs, then restart monitoring-prometheus.
+#
+# The target is the MANAGEMENT port (9125), not the app port. Prometheus lives
+# on homeserver-dashboard_monitoring, which is why the api service joins that
+# network in docker-compose.yml — without it this target stays permanently DOWN
+# with a dial-tcp error and nothing else breaks, so it fails quietly.
+
+  - job_name: cv-spring
+    metrics_path: /actuator/prometheus
+    scrape_interval: 30s
+    static_configs:
+      - targets: ["cv-spring-api:9125"]
+        labels:
+          service: cv-spring
