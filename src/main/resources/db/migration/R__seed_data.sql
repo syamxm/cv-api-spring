@@ -6,7 +6,7 @@ TRUNCATE profile, experience, education, skills, projects, awards, languages, tr
 
 INSERT INTO profile (name, title, location, address, email, phone, github, linkedin, website, summary) VALUES (
   'Ahmad Syamim bin Mohd Nizam',
-  'DevOps Intern',
+  'Computer Science Student · DevOps & Infrastructure · DevOps Intern',
   'Shah Alam, Selangor, Malaysia',
   'No 28 Jalan Palma 1/3 Bandar Hillpark',
   'ahmadsyamim200@gmail.com',

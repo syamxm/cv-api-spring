@@ -44,6 +44,6 @@ class PageControllerNoTrackingTest {
                 .andExpect(content().string(not(containsString("data-website-id"))))
                 .andExpect(content().string(not(containsString("script.js"))))
                 .andExpect(content().string(containsString("id=\"resume\"")))
-                .andExpect(content().string(containsString("/resume.js?v=12")));
+                .andExpect(content().string(containsString("/resume.js?v=14")));
     }
 }
