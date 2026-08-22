@@ -34,6 +34,7 @@ function buildHeader(p) {
         <a href="mailto:${p.email}">${p.email}</a>
         <a href="${p.github}" target="_blank">${displayUrl(p.github)}</a>
         ${p.linkedin ? `<a href="${p.linkedin}" target="_blank">${displayUrl(p.linkedin)}</a>` : ""}
+        ${p.website ? `<a href="${p.website}" target="_blank">${displayUrl(p.website)}</a>` : ""}
       </div>
     </header>
   `;

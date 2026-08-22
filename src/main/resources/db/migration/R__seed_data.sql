@@ -4,16 +4,17 @@
 TRUNCATE profile, experience, education, skills, projects, awards, languages, traits
   RESTART IDENTITY CASCADE;
 
-INSERT INTO profile (name, title, location, address, email, phone, github, linkedin, summary) VALUES (
+INSERT INTO profile (name, title, location, address, email, phone, github, linkedin, website, summary) VALUES (
   'Ahmad Syamim bin Mohd Nizam',
-  'Computer Science Student · DevOps & Infrastructure',
+  'DevOps Intern',
   'Shah Alam, Selangor, Malaysia',
   'No 28 Jalan Palma 1/3 Bandar Hillpark',
   'ahmadsyamim200@gmail.com',
   '+60177967290',
   'https://github.com/syamxm',
   'https://www.linkedin.com/in/syamxm',
-  'Final-year CS student at UiTM Shah Alam specialising in DevOps. I build automated CI/CD pipelines and containerised deployments, and run a self-hosted Debian server with 8+ Dockerised services behind a hardened Nginx stack and Cloudflare Tunnel, monitored with Prometheus and Grafana. Strong security foundation: my pipelines integrate SAST and container scanning. Available for 14-week internship from 7th September to 11th December 2026, extendable up to 6 months if required.'
+  'https://syamxm.com',
+  'Final-year CS student at UiTM Shah Alam specialising in DevOps. I build automated CI/CD pipelines and containerised deployments, and run a self-hosted Debian server with 40+ Docker containers behind a hardened Nginx stack and Cloudflare Tunnel, monitored with Prometheus and Grafana. Strong security foundation: my pipelines integrate SAST and container scanning. I also take on remote freelance DevOps and fullstack work on weekday evenings and nights, and all day at weekends, contact details above.'
 );
 
 INSERT INTO experience (company, role, location, start_date, end_date, bullets, resume_bullet, sort_order, in_resume) VALUES
@@ -106,29 +107,33 @@ INSERT INTO skills (category, category_order, name, sort_order) VALUES
 
 ('Frameworks & Tools', 3, 'Express.js / Node.js', 1),
 ('Frameworks & Tools', 3, 'FastAPI',              2),
-('Frameworks & Tools', 3, 'React',                3),
-('Frameworks & Tools', 3, 'PostgreSQL',           4),
-('Frameworks & Tools', 3, 'MongoDB',              5),
-('Frameworks & Tools', 3, 'Flutter',              6),
-('Frameworks & Tools', 3, 'Android',              7),
-('Frameworks & Tools', 3, 'Firebase',             8),
-('Frameworks & Tools', 3, 'REST API Design',      9),
-('Frameworks & Tools', 3, 'JWT Authentication',  10),
-('Frameworks & Tools', 3, 'MERN Stack',          11),
+('Frameworks & Tools', 3, 'Spring Boot',          3),
+('Frameworks & Tools', 3, 'React',                4),
+('Frameworks & Tools', 3, 'PostgreSQL',           5),
+('Frameworks & Tools', 3, 'MongoDB',              6),
+('Frameworks & Tools', 3, 'Flutter',              7),
+('Frameworks & Tools', 3, 'Android',              8),
+('Frameworks & Tools', 3, 'Firebase',             9),
+('Frameworks & Tools', 3, 'REST API Design',     10),
+('Frameworks & Tools', 3, 'JWT Authentication',  11),
+('Frameworks & Tools', 3, 'MERN Stack',          12),
+('Frameworks & Tools', 3, 'Postman',             13),
 
 ('Languages', 4, 'JavaScript', 1),
 ('Languages', 4, 'Python',     2),
 ('Languages', 4, 'Java',       3),
-('Languages', 4, 'Kotlin',     4),
-('Languages', 4, 'Dart',       5),
-('Languages', 4, 'SQL',        6),
-('Languages', 4, 'Bash',       7),
-('Languages', 4, 'HTML / CSS', 8);
+('Languages', 4, 'Go',         4),
+('Languages', 4, 'C++',        5),
+('Languages', 4, 'Kotlin',     6),
+('Languages', 4, 'Dart',       7),
+('Languages', 4, 'SQL',        8),
+('Languages', 4, 'Bash',       9),
+('Languages', 4, 'HTML / CSS', 10);
 
 INSERT INTO projects (name, description, tech_stack, status, github_url, demo_url, private_repo, sort_order, in_resume, resume_description) VALUES
 (
   'Debian Homeserver',
-  'Self-hosted Debian homeserver running 8+ Dockerised services behind layered network security (UFW, Fail2ban, CrowdSec), a Tailscale VPN for private remote access, and a Cloudflare Tunnel publishing select services on a custom domain with zero open inbound ports. A hardened Nginx reverse proxy fronts every service with per-domain routing, security headers (HSTS, CSP, referrer and permissions policies), real-IP detection, and WebSocket support. Hosts tools including Vaultwarden for password management and a Prometheus, Grafana, and Loki observability stack, kept current with automated unattended upgrades.',
+  'Self-hosted Debian homeserver running 40+ Docker containers behind layered network security (UFW, Fail2ban, CrowdSec), a Tailscale VPN for private remote access, and a Cloudflare Tunnel publishing select services on a custom domain with zero open inbound ports. A hardened Nginx reverse proxy fronts every service with per-domain routing, security headers (HSTS, CSP, referrer and permissions policies), real-IP detection, and WebSocket support. Hosts tools including Vaultwarden for password management and a Prometheus, Grafana, and Loki observability stack, kept current with automated unattended upgrades.',
   ARRAY['Debian Linux', 'Docker', 'Nginx', 'UFW', 'Fail2ban', 'CrowdSec', 'Tailscale', 'Cloudflare', 'Vaultwarden', 'Prometheus', 'Grafana', 'Loki', 'Umami', 'Bash'],
   'Maintained',
   'https://github.com/syamxm',
@@ -136,7 +141,7 @@ INSERT INTO projects (name, description, tech_stack, status, github_url, demo_ur
   false,
   1,
   true,
-  'Self-hosted Debian server running 8+ Dockerised services behind a hardened Nginx reverse proxy and layered network security, with private VPN access, observability via Prometheus, Grafana, and Loki, and a Cloudflare Tunnel exposing zero inbound ports.'
+  'Self-hosted Debian server running 40+ Docker containers behind a hardened Nginx reverse proxy and layered network security, with private VPN access, observability via Prometheus, Grafana, and Loki, and a Cloudflare Tunnel exposing zero inbound ports.'
 ),
 (
   'Final Year Project - C-Aegis',

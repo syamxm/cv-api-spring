@@ -33,6 +33,8 @@ public class Profile {
 
     private String linkedin;
 
+    private String website;
+
     private String summary;
 
     public Integer getId() {
@@ -69,6 +71,10 @@ public class Profile {
 
     public String getLinkedin() {
         return linkedin;
+    }
+
+    public String getWebsite() {
+        return website;
     }
 
     public String getSummary() {

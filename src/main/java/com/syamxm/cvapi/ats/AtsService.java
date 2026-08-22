@@ -49,7 +49,7 @@ public class AtsService {
                 profile.name(),
                 profile.title(),
                 join(" | ", profile.location(), profile.phone(), profile.email()),
-                join(" | ", profile.github(), profile.linkedin()),
+                join(" | ", profile.github(), profile.linkedin(), profile.website()),
                 profile.summary(),
                 resume.projects().stream().map(AtsService::toWork).toList(),
                 resume.experience().stream().map(AtsService::toJob).toList(),
