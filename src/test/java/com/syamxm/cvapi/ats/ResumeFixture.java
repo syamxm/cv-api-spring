@@ -26,6 +26,7 @@ public final class ResumeFixture {
                 "+60177967290",
                 "https://github.com/syamxm",
                 "https://www.linkedin.com/in/syamxm",
+                "https://syamxm.com",
                 "Final-year CS student specialising in DevOps.");
 
         ExperienceDto experience = new ExperienceDto(

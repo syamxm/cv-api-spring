@@ -39,7 +39,8 @@ class CvControllerTest {
     private static final ProfileDto PROFILE = new ProfileDto(
             1, "Ahmad Syamim bin Mohd Nizam", "CS Student", "Shah Alam", "No 28",
             "ahmadsyamim200@gmail.com", "+60177967290",
-            "https://github.com/syamxm", "https://www.linkedin.com/in/syamxm", "Summary");
+            "https://github.com/syamxm", "https://www.linkedin.com/in/syamxm",
+            "https://syamxm.com", "Summary");
 
     private static final ExperienceDto EXPERIENCE = new ExperienceDto(
             1, "Subway", "Crew", "Puncak Alam", "April 2022", "July 2022",

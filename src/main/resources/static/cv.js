@@ -29,6 +29,7 @@ function buildHeader(p) {
           <a href="mailto:${p.email}">${p.email}</a>
           <a href="${p.github}" target="_blank">${p.github}</a>
           ${p.linkedin ? `<a href="${p.linkedin}" target="_blank">${p.linkedin}</a>` : ""}
+          ${p.website ? `<a href="${p.website}" target="_blank">${p.website}</a>` : ""}
         </div>
       </div>
       <img class="cv-photo" src="photo.png" alt="Photograph of ${p.name}" />

@@ -12,6 +12,7 @@ public record ProfileDto(
         String phone,
         String github,
         String linkedin,
+        String website,
         String summary) {
 
     public static ProfileDto from(Profile profile) {
@@ -25,6 +26,7 @@ public record ProfileDto(
                 profile.getPhone(),
                 profile.getGithub(),
                 profile.getLinkedin(),
+                profile.getWebsite(),
                 profile.getSummary());
     }
 }
