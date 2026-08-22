@@ -32,9 +32,11 @@ function buildHeader(p) {
         <span>${p.location}</span>
         <a href="tel:${p.phone}">${p.phone}</a>
         <a href="mailto:${p.email}">${p.email}</a>
-        <a href="${p.github}" target="_blank">${displayUrl(p.github)}</a>
+        <span>
+          <a href="${p.github}" target="_blank">${displayUrl(p.github)}</a>
+          ${p.website ? `| <a href="${p.website}" target="_blank">${displayUrl(p.website)}</a>` : ""}
+        </span>
         ${p.linkedin ? `<a href="${p.linkedin}" target="_blank">${displayUrl(p.linkedin)}</a>` : ""}
-        ${p.website ? `<a href="${p.website}" target="_blank">${displayUrl(p.website)}</a>` : ""}
       </div>
     </header>
   `;

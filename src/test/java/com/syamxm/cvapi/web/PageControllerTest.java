@@ -49,7 +49,7 @@ class PageControllerTest {
                 .andExpect(content().string(containsString("<title>Ahmad Syamim · Resume</title>")))
                 .andExpect(content().string(containsString("/resume.css?v=5")))
                 .andExpect(content().string(containsString("/shared.js?v=4")))
-                .andExpect(content().string(containsString("/resume.js?v=13")))
+                .andExpect(content().string(containsString("/resume.js?v=14")))
                 .andExpect(content().string(containsString("id=\"resume\"")))
                 .andExpect(content().string(containsString("Loading résumé…")))
                 .andExpect(content().string(containsString("href=\"/cv\"")));
